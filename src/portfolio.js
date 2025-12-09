@@ -24,7 +24,7 @@ const greeting = {
     name: "Phann Sokchea",
     message: "Previously, I studied Computer Science at the Royal University of Phnom Penh, where I developed strong skills in programming, problem-solving, and web development. Now working at Pethyoeung Healthtech Co., LTD as a Web Developer.",
     basedLocation: "Phnom Penh (Cambodia)",
-    resumeLink: "https://drive.google.com/file/d/1BEiPuAOCQPWc1RVN5Bn_7KyxhR0HL_bv/view?usp=sharing", // recommended: google drive file share link (change to "anyone on the internet can view")
+    resumeLink: "", // recommended: google drive file share link (change to "anyone on the internet can view")
     logo: {
         link: "images/initials.png", // use relative path from  parent directory -> ex: images/image.ext
         custom: true // takes precedence over image logo and allows for custom HTML logo (./components/Navbar.vue)
