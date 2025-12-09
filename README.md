@@ -22,7 +22,6 @@ Once all is set up, you can start developing by running the vite server and view
 ```sh
 npm run dev
 ```
-A `localhost:####/webdev_portfolio` link should appear. Paste into your browser and view.
 
 ### Making commits, pushing them to your forked remote repository, & syncing changes
 To push your local changes to your forked github repository:
@@ -42,4 +41,4 @@ git remote -v # shows the set remotes
 git fetch upstream # fetches changes from this repository
 git merge upstream/main # merges changes with your code; conflicts may occur
 ```
-🎉 Now watch and enjoy as the latest commit appears in your remote repo and the automatic deployment begins. For deployment, check out the [Deployment](#deployment) section.
+🎉 Now watch and enjoy as the latest commit appears in your remote repo and the automatic deployment begins. For deployment
