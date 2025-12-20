@@ -1,0 +1,29 @@
+[
+	{
+	    "position": "Web Developer",
+	    "company": {
+	      	"name": "Pethyoeung Healthtech Co., LTD",
+	      	"link": "https://pethyoeung.com/"
+	    },
+	    "duration": "Jan 2022 - Present",
+	    "content": [
+		    {
+		        "sectionHeader": "",
+		        "bulletPoints": [
+		          "Developed and maintained multi-tenant applications using Laravel, Jetstream, and PostgreSQL.",
+		          "Worked closely with UI/UX team to build responsive interfaces with Tailwind CSS and Alpine.js"
+		        ]
+		    }
+	    ],
+	    "hashtags": [
+	      	"JavaScript",
+	      	"Vue.js",
+	      	"PHP",
+	      	"Laravel",
+	      	"Tailwind CSS",
+	      	"Inertia.js",
+	      	"CSS",
+	      	"HTML"
+	    ]
+	}
+]

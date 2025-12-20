@@ -1,0 +1,12 @@
+{
+	"intro": "Hello 👋, my name is",
+    "name": "Phann Sokchea",
+    "message": "Previously, I studied Computer Science at the Royal University of Phnom Penh, where I developed strong skills in programming, problem-solving, and web development. Now working at Pethyoeung Healthtech Co., LTD as a Web Developer.",
+    "basedLocation": "Phnom Penh (Cambodia)",
+    "resumeLink": "",
+    "logo": {
+        "link": "images/initials.png",
+        "custom": true
+    },
+    "portraitLink": "images/1-modified.png"
+}

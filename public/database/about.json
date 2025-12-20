@@ -1,0 +1,18 @@
+{
+    "autobiography": [
+        "My name is Sokchea, a web developer, currently working at Pethyoeung Healthtech Co., LTD based in Phnom Penh. I have a knack for solving problems and creating impactful software solutions. I enjoy building practical software solutions and continuously improving my knowledge in modern technologies."
+    ],
+    "techStack": [
+        "JavaScript",
+        "Vue.js",
+        "PHP",
+        "Laravel",
+        "Inertia.js",
+        "Tailwind CSS",
+        "CSS",
+        "HTML"
+    ],
+    "photo1Link": "images/1.jpg",
+    "photo2Link": "images/2.jpg",
+    "photo3Link": "images/3.jpg"
+}

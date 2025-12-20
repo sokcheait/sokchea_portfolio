@@ -5,8 +5,8 @@
             <!-- Logo -->
             <router-link to="/#landing-page">
                 <div :class="['transition-all motion-reduce:transition-none duration-500', showTransition ? 'opacity-1 blur-0' : 'opacity-0 blur-sm']">
-                    <div v-if="!portfolio.greeting.logo.custom">
-                        <img :src="getImageUrl(portfolio.greeting.logo.link)" class="scale-75 md:scale-100 origin-left drop-shadow-lg" id="logo-img"/>
+                    <div v-if="!greeting?.logo?.custom">
+                        <img :src="getImageUrl(greeting?.logo?.link)" class="scale-75 md:scale-100 origin-left drop-shadow-lg" id="logo-img"/>
                     </div>
                     <!-- Custom Logo -->
                     <div v-else>
@@ -43,7 +43,7 @@
                         <router-link class="block py-2 pl-3 pr-4 hover:text-link-color" to="/#contact-section">Contact</router-link>
                     </li>
                     <li :class="['transition-all motion-reduce:transition-none duration-500 delay-[250ms]', showTransition ? 'translate-y-0 opacity-1' : '-translate-y-4 opacity-0']">
-                        <a :href="portfolio.greeting.resumeLink" target="_blank">
+                        <a :href="greeting.resumeLink" target="_blank">
                             <button class="block py-2 px-6 bg-transparent border border-button-color shadow-sm shadow-button-color text-button-color transition ease-in-out hover:bg-button-color hover:text-white hover:dark:text-slate-300 focus:bg-button-color focus:text-white active:bg-button-color active:text-white duration-300">Resume</button>
                         </a>
                     </li>
@@ -76,7 +76,7 @@
                         <router-link class="block py-5  hover:text-link-color" to="/#contact-section">📭 Contact</router-link>
                     </li>
                     <li>
-                        <a :href="portfolio.greeting.resumeLink" target="_blank">
+                        <a :href="greeting.resumeLink" target="_blank">
                             <button class="block w-full text-center bg-button-color py-2 px-6 mt-5 shadow-sm shadow-button-color focus:bg-button-color focus:text-white active:bg-button-color active:text-white text-white">Resume</button>
                         </a>
                     </li>
@@ -111,6 +111,31 @@ const hideNavShadow = ref(true)
 const props = defineProps({
     showTransition: Boolean,
     darkModeActive: Boolean
+})
+
+const greeting = ref({})
+const abouts = ref({})
+const experiences = ref({})
+const works = ref({})
+const error = ref()
+
+onMounted(async () => {
+    try {
+        const [greetingRes,aboutRes, experienceRes, worksRes] = await Promise.all([
+            fetch('/database/greeting.json'),
+            fetch('/database/about.json'),
+            fetch('/database/experiences.json'),
+            fetch('/database/works.json')
+        ])
+        greeting.value = await greetingRes.json()
+        abouts.value = await aboutRes.json()
+        experiences.value = await experienceRes.json()
+        works.value = await worksRes.json()
+
+    } catch (err) {
+        error.value = err.message
+        console.error(err)
+    }
 })
 
 onMounted(() => {

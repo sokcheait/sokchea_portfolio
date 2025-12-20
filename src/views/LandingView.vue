@@ -21,10 +21,9 @@ const props = defineProps({
     showTransition: Boolean
 })
 
-// Static Images
 const showIntro = ref(false)
 
 let getImageUrl = (path) => {
-  return new URL(`../assets/${path}`, import.meta.url).href
+    return new URL(`../assets/${path}`, import.meta.url).href
 }
 </script>

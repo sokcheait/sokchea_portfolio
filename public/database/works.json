@@ -1,0 +1,17 @@
+[
+    {
+        "projectName":"Portfolio",
+        "yearCompleted":"2025",
+        "description":"Designed and developed an open-sourced single page application template to help web developers create visually appealing personal portfolios, focusing on ease of use and customization. Built with Vue.js, JS, HTML, Tailwind CSS, the project achieved 27 stars and 14 forks on GitHub.",
+        "techStack":"Vue.js, JS, HTML, Tailwind.css",
+        "links": [
+            {
+                "label":"",
+                "type":"git",
+                "url":"https://github.com/sokcheait/sokchea_portfolio"
+            }
+        ],
+        "imageLink":"images/sokchea.png",
+        "alignLeft":false
+    }
+]

@@ -13,17 +13,24 @@
 								<font-awesome-icon icon="fa-brands fa-github" class="h-8 w-8 md:h-12 md:w-12 text-black transition ease-out hover:-translate-y-1 motion-reduce:hover:translate-y-0 duration-300 dark:text-slate-300"></font-awesome-icon>
 							</a>
 						</li>
+
+						<li v-show="telegramLink" :class="['transition-all motion-reduce:transition-none duration-500', showLanding ? 'translate-y-0 opacity-1' : '-translate-y-4 opacity-0']">
+							<a :href="telegramLink" target="_blank">
+								<font-awesome-icon icon="fa-brands fa-telegram" class="h-8 w-8 md:h-12 md:w-12 text-black transition ease-out hover:-translate-y-1 motion-reduce:hover:translate-y-0 duration-300 dark:text-slate-300"></font-awesome-icon>
+							</a>
+						</li>
 					</ul>
 				</div>
 				<div class="col-span-4 flex-1 flex-col order-1 md:order-none">
 					<div class="container mx-auto max-w-full 2xl:max-w-6xl">
-						<LandingView :content="portfolio.greeting" :show-transition="showLanding"/>
 
-						<AboutView :content="portfolio.about" :transitions="portfolio.transitions" />
+						<LandingView :content="greeting" :show-transition="showLanding"/>
 
-						<ExperienceView :content="portfolio.experiences" :transitions="portfolio.transitions" />
+						<AboutView :content="abouts" :transitions="portfolio.transitions" />
 
-						<WorkView :content="portfolio.works" :transitions="portfolio.transitions" />
+						<ExperienceView :content="experiences" :transitions="portfolio.transitions" />
+
+						<WorkView :content="works" :transitions="portfolio.transitions" />
 
 						<ContactView :content="portfolio.contact" :transitions="portfolio.transitions" />
 
@@ -33,7 +40,7 @@
 					</div>
 				</div>
 				<div class="hidden col-span-1 md:flex flex-initial relative order-2 text-center md:order-none">
-					<p :class="['fixed bottom-2 right-10 origin-top-right rotate-90 transition-all motion-reduce:transition-none duration-500', showLanding ? 'translate-y-0 opacity-1' : '-translate-y-4 opacity-0']">📍 Based in {{ portfolio.greeting.basedLocation }}</p>
+					<p :class="['fixed bottom-2 right-10 origin-top-right rotate-90 transition-all motion-reduce:transition-none duration-500', showLanding ? 'translate-y-0 opacity-1' : '-translate-y-4 opacity-0']">📍 Based in {{ greeting.basedLocation }}</p>
 				</div>
 				<footer class="block text-center text-sm md:hidden order-last mb-5">
 					<p>🚀 Designed & Created by <a href="https://github.com/sokcheait" class="hover:text-link-color" target="_blank">Phann Sokchea</a></p>
@@ -69,12 +76,43 @@ onMounted(() => {
 	useDark()
 })
 
+const greeting = ref({})
+const abouts = ref({})
+const experiences = ref({})
+const works = ref({})
+const error = ref()
+
+// onMounted(async () => {
+// 	try {
+// 	    const response = await fetch('/database/greeting.json')
+// 	    greeting.value = await response.json()
+// 	} catch (err) {
+// 	    error.value = err.message
+// 	}
+// })
+
+onMounted(async () => {
+	try {
+	    const [greetingRes,aboutRes, experienceRes, worksRes] = await Promise.all([
+	    	fetch('/database/greeting.json'),
+	      	fetch('/database/about.json'),
+	      	fetch('/database/experiences.json'),
+	      	fetch('/database/works.json')
+	    ])
+	    greeting.value = await greetingRes.json()
+	    abouts.value = await aboutRes.json()
+	    experiences.value = await experienceRes.json()
+	    works.value = await worksRes.json()
+
+	} catch (err) {
+	    error.value = err.message
+	    console.error(err)
+	}
+})
+
 // Social Media Links
 const githubLink = portfolio.socialMediaLinks.github
-const linkedinLink = portfolio.socialMediaLinks.linkedin
-const mediumLink = portfolio.socialMediaLinks.medium
-const stackoverflowLink = portfolio.socialMediaLinks.stackoverflow
-const xTwitterLink = portfolio.socialMediaLinks.xtwitter;
+const telegramLink = portfolio.socialMediaLinks.telegram
 
 const splashScreen = () => {
 	if (portfolio.splashScreen) {
@@ -98,7 +136,6 @@ const landingTransition = () => {
 }
 
 const useDark = () => {
-	// credit: https://tailwindcss.com/docs/dark-mode#supporting-system-preference-and-manual-selection
 	if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
 		document.documentElement.classList.remove('bg-white')
 		document.documentElement.classList.add('dark', 'bg-slate-900')

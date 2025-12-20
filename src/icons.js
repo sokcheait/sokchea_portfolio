@@ -8,6 +8,7 @@ import { library } from '@fortawesome/fontawesome-svg-core'
 /* import icons first */
 import {
     faGithub,
+    faTelegram,
     faLinkedin,
     faMedium,
     faStackOverflow,
@@ -17,6 +18,7 @@ import {
 /* add icons to the library */
 library.add(
     faGithub,
+    faTelegram,
     faLinkedin,
     faMedium,
     faStackOverflow,

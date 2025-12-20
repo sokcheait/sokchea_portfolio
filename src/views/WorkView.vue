@@ -6,10 +6,14 @@
             <a :href="portfolio.archiveLink" class="pl-2 sm:pl-5 hover:text-link-color text-right text-sm">Visit Archive</a>
         </div>
         <div :class="['flex flex-col space-y-12 mb-36 transition-all motion-reduce:transition-none duration-500 delay-300', visible ? 'translate-y-0 opacity-1 blur-0' : 'translate-y-4 opacity-0 blur-sm']">
-            <WorkUnit
-                v-for="(project, index) in projInitial"
-                :key="index" :project="project"
-            />
+            <template v-if="projInitial">
+                <WorkUnit
+                    v-for="(project, index) in projInitial"
+                    :key="index"
+                    :project="project"
+                />
+            </template>
+
             <WorkUnit
                 v-if="showMore"
                 v-for="(project, index) in content"
@@ -23,7 +27,7 @@
     </section>
 </template>
 <script setup>
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
 import WorkUnit from '../components/WorkUnit.vue'
 import { useRouter } from 'vue-router';
 import portfolio from '../portfolio';
@@ -36,18 +40,17 @@ const props = defineProps({
     transitions: Object
 })
 
-const showPreview = props.content.length > 3
+const showPreview = computed(() => props.content.length > 3)
 const showMore = ref(false)
-const projInitial = showPreview ? props.content.splice(0, 3) : props.content
+const projInitial = computed(() => showPreview.value ? props.content.slice(0, 3) : props.content)
 
-const workSection = ref({})
-const visible = props.transitions.active && window.matchMedia('(prefers-reduced-motion: no-preference)').matches ? onIntersect(workSection, !!props.transitions.showOnce, { threshold: props.transitions.thresholdOption }) : true
+const workSection = ref(null)
+const visible = props.transitions.active && window.matchMedia('(prefers-reduced-motion: no-preference)').matches 
+  ? onIntersect(workSection, !!props.transitions.showOnce, { threshold: props.transitions.thresholdOption }) 
+  : true
 
-let toggleShowMore = () => {
+const toggleShowMore = () => {
     showMore.value = !showMore.value
-    if (!showMore.value) {
-        router.push('/#work-section')
-    }
+    if (!showMore.value) router.push('/#work-section')
 }
-
 </script>
