@@ -5,7 +5,7 @@
 	      	"name": "Pethyoeung Healthtech Co., LTD",
 	      	"link": "https://pethyoeung.com/"
 	    },
-	    "duration": "Jan 2022 - Present",
+	    "duration": "Jan 2022 - Jan 2026",
 	    "content": [
 		    {
 		        "sectionHeader": "",
@@ -20,6 +20,39 @@
 	      	"Vue.js",
 	      	"PHP",
 	      	"Laravel",
+	      	"Tailwind CSS",
+	      	"Inertia.js",
+	      	"CSS",
+	      	"HTML"
+	    ]
+	},
+	{
+	    "position": "Full Stack Developer",
+	    "company": {
+	      	"name": "E-solutions (Cambodia) Co., Ltd.",
+	      	"link": "#"
+	    },
+	    "duration": "Feb 2026 - Present",
+	    "content": [
+		    {
+		        "sectionHeader": "",
+		        "bulletPoints": [
+		          "Developed and maintained multi-tenant applications using Laravel, Jetstream, and PostgreSQL.",
+		          "Worked closely with UI/UX team to build responsive interfaces with Tailwind CSS and Alpine.js",
+				  "Built multi-tenant SaaS systems with authentication and role management.",
+				  "Integrated REST APIs, payment gateways, and cloud storage services.",
+				  "Optimized application performance and database queries.",
+				  "Designed responsive UI with Tailwind CSS and Filament."
+		        ]
+		    }
+	    ],
+	    "hashtags": [
+	      	"JavaScript",
+	      	"Vue.js",
+	      	"PHP",
+	      	"Laravel",
+			"Filament PHP",
+			"Livewire",
 	      	"Tailwind CSS",
 	      	"Inertia.js",
 	      	"CSS",
