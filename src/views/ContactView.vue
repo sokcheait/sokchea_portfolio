@@ -1,11 +1,11 @@
 <template>
     <section class="min-h-screen w-full flex flex-col" ref="contactSection" id="contact-section">
-        <div class="relative flex py-5 items-center" :class="[visible ? 'translate-y-0 opacity-1 blur-0' : 'translate-y-4 opacity-0 blur-sm', 'transition-all motion-reduce:transition-none duration-500']">
+        <div class="relative flex py-5 items-center" :class="[visible ? 'translate-y-0 opacity-100 scale-100' : 'translate-y-3 opacity-0 scale-[0.98]', 'transition-all motion-reduce:transition-none duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]']">
             <div class="flex-grow border-t border-black dark:border-white border-1"></div>
             <h1 class="text-3xl font-bold px-5">📭 Contact</h1>
             <div class="flex-grow border-t border-black dark:border-white border-1"></div>
         </div>
-        <div :class="['flex flex-col my-auto transition-all motion-reduce:transition-none duration-500 delay-300', visible ? 'translate-y-0 opacity-1 blur-0' : 'translate-y-4 opacity-0 blur-sm']">
+        <div :class="['flex flex-col my-auto transition-all motion-reduce:transition-none duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] delay-300', visible ? 'translate-y-0 opacity-100 scale-100' : 'translate-y-3 opacity-0 scale-[0.98]']">
             <div v-if="content.formEmbedLink">
                 <iframe :src="content.formEmbedLink" frameborder="0" marginheight="0" marginwidth="0" class="mb-10 min-h-screen w-full">Loading...</iframe>
             </div>
@@ -15,13 +15,13 @@
                 <div class="flex flex-col sm:flex-row items-center justify-center space-y-5 sm:space-x-5">
                     <template v-if="content.externalLink.link.email">
                         <a :href="'mailto:'+content.externalLink.link.email">
-                            <button class="py-2 px-6 bg-transparent border border-button-color shadow-sm shadow-button-color text-button-color hover:text-white hover:bg-button-color duration-300 focus:bg-button-color focus:text-white active:bg-button-color active:text-white">Send an Email</button>
+                            <button class="py-2 px-6 rounded-md bg-transparent border border-button-color shadow-sm shadow-button-color text-button-color hover:text-white hover:bg-button-color hover:-translate-y-0.5 active:scale-95 transition-all ease-[cubic-bezier(0.16,1,0.3,1)] duration-300 focus:bg-button-color focus:text-white">Send an Email</button>
                         </a>
                         <p class="text-sm mt-8 sm:mt-0 text-slate-500 dark:text-slate-300">{{ content.externalLink.responseTimeMessage }}</p>
                     </template>
                     <template v-else>
                         <a :href="content.externalLink.link.other" target="_blank">
-                            <button class="py-2 px-6 bg-transparent border border-button-color shadow-sm shadow-button-color text-button-color hover:text-white hover:bg-button-color focus:bg-button-color focus:text-white active:bg-button-color active:text-white duration-300">Reach Out</button>
+                            <button class="py-2 px-6 rounded-md bg-transparent border border-button-color shadow-sm shadow-button-color text-button-color hover:text-white hover:bg-button-color hover:-translate-y-0.5 active:scale-95 focus:bg-button-color focus:text-white transition-all ease-[cubic-bezier(0.16,1,0.3,1)] duration-300">Reach Out</button>
                         </a>
                     </template>
                 </div>

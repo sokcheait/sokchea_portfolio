@@ -1,12 +1,12 @@
 /* replace with your own fonts if need be */
-@import url('https://fonts.googleapis.com/css2?family=Reenie+Beanie&family=Source+Code+Pro');
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@1,600;1,700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 #app {
-    font-family: 'Source Code Pro', monospace; /* update if importing a different font than the one above */
+    font-family: 'IBM Plex Mono', monospace; /* update if importing a different font than the one above */
     font-size: 16px; /* update if needed (16px is the standard for modern browsers) */
     height: 100%;
     margin: 0;
@@ -16,7 +16,45 @@
 
 /* Custom HTML & CSS Logo */
 #custom-logo {
-    font-family: 'Reenie Beanie', cursive;
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 600;
+}
+
+:root {
+    --ease-premium: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Animated underline used on nav links instead of a flat color swap */
+.nav-link {
+    position: relative;
+}
+.nav-link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 2px;
+    height: 2px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s var(--ease-premium);
+}
+.nav-link:hover::after,
+.nav-link:focus-visible::after {
+    transform: scaleX(1);
+}
+@media (prefers-reduced-motion: reduce) {
+    .nav-link::after {
+        transition: none;
+    }
+}
+
+/* Give grid/list children a cascading entrance instead of popping in together.
+   Set --i (the item's index) via inline style on each child. */
+.stagger-children > * {
+    transition-delay: calc(var(--i, 0) * 70ms);
 }
 
 /* Mobile Behavior */

@@ -1,8 +1,8 @@
 // --- 🎨 Site Styling ---
 
 const colors = {
-    buttonColor: "#4305ba",
-    LinkHighlightColor: "#4305ba"
+    buttonColor: "#c9852b",
+    LinkHighlightColor: "#1f9e8b"
 }
 
 const transitions = {

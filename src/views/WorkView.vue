@@ -1,16 +1,17 @@
 <template>
     <section class="min-h-screen w-full" ref="workSection" id="work-section">
-        <div class="relative flex py-5 items-center" :class="[visible ? 'translate-y-0 opacity-1 blur-0' : 'translate-y-4 opacity-0 blur-sm', 'transition-all motion-reduce:transition-none duration-500']">
+        <div class="relative flex py-5 items-center" :class="[visible ? 'translate-y-0 opacity-100 scale-100' : 'translate-y-3 opacity-0 scale-[0.98]', 'transition-all motion-reduce:transition-none duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]']">
             <h1 class="text-3xl font-bold pr-2 sm:pr-5">💻 Work</h1>
             <div class="flex-grow border-t border-black dark:border-white border-1"></div>
-            <a :href="portfolio.archiveLink" class="pl-2 sm:pl-5 hover:text-link-color text-right text-sm">Visit Archive</a>
+            <a :href="portfolio.archiveLink" class="nav-link pl-2 sm:pl-5 hover:text-link-color focus-visible:text-link-color focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link-color rounded text-right text-sm">Visit Archive</a>
         </div>
-        <div :class="['flex flex-col space-y-12 mb-36 transition-all motion-reduce:transition-none duration-500 delay-300', visible ? 'translate-y-0 opacity-1 blur-0' : 'translate-y-4 opacity-0 blur-sm']">
+        <div :class="['flex flex-col space-y-12 mb-36 stagger-children transition-all motion-reduce:transition-none duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] delay-300', visible ? 'translate-y-0 opacity-100 scale-100' : 'translate-y-3 opacity-0 scale-[0.98]']">
             <template v-if="projInitial">
                 <WorkUnit
                     v-for="(project, index) in projInitial"
                     :key="index"
                     :project="project"
+                    :style="{ '--i': index }"
                 />
             </template>
 
@@ -18,9 +19,10 @@
                 v-if="showMore"
                 v-for="(project, index) in content"
                 :key="index" :project="project"
+                :style="{ '--i': index }"
             />
 
-            <button v-show="showPreview" @click="toggleShowMore" class="w-52 py-2 px-6 mx-auto mt-10 bg-transparent border border-button-color text-button-color shadow-sm shadow-button-color transition ease-in-out hover:bg-button-color hover:text-white focus:bg-button-color focus:text-white active:bg-button-color active:text-white duration-300">
+            <button v-show="showPreview" @click="toggleShowMore" class="w-52 py-2 px-6 mx-auto mt-10 rounded-md bg-transparent border border-button-color text-button-color shadow-sm shadow-button-color transition-all ease-[cubic-bezier(0.16,1,0.3,1)] hover:bg-button-color hover:text-white hover:-translate-y-0.5 focus:bg-button-color focus:text-white active:scale-95 duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-button-color">
                 {{ showMore ? "Show Less" : "Show More" }}
             </button>
         </div>

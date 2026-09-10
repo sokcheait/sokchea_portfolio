@@ -6,7 +6,7 @@
 <style>
     .slide-fade-in-enter-active,
     .slide-fade-in-leave-active {
-        transition: all 0.5s ease-in-out;
+        transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     .slide-fade-in-enter-from,

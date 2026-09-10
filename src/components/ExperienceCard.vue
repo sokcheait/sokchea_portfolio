@@ -1,6 +1,6 @@
 <template>
-    <div class="flex flex-col flex-1 rounded-md bg-white shadow-md hover:shadow-lg hover:-translate-y-1 motion-reduce:hover:translate-y-0 motion-reduce:hover:shadow-md dark:bg-slate-800 text-left p-4 transition-all duration-300">
-        <h3 class="text-xl font-extrabold">{{ experience.position }} <a :href="experience.company.link" class="hover:text-link-color">@{{ experience.company.name }}</a></h3>
+    <div class="flex flex-col flex-1 rounded-lg border-l-4 border-button-color bg-white shadow-md hover:shadow-lg hover:border-link-color hover:-translate-y-1 motion-reduce:hover:translate-y-0 motion-reduce:hover:shadow-md dark:bg-slate-800 text-left p-4 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]">
+        <h3 class="text-xl font-extrabold">{{ experience.position }} <a :href="experience.company.link" class="nav-link hover:text-link-color">@{{ experience.company.name }}</a></h3>
         <p class="italic">{{ experience.duration }}</p>
         <div v-for="section in experience.content" class="pt-4 text-slate-500 dark:text-slate-300">
             <span v-if="section.sectionHeader && section.sectionHeader.length > 0" class="flex justify-between font-extrabold">

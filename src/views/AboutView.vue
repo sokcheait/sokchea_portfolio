@@ -1,28 +1,21 @@
 <template>
     <section class="min-h-screen w-full" ref="aboutSection" id="about-section">
-        <div class="relative flex py-5 items-center" :class="[visible ? 'translate-y-0 opacity-1 blur-0' : 'translate-y-4 opacity-0 blur-sm', 'transition-all motion-reduce:transition-none duration-500']">
+        <div class="relative flex py-5 items-center" :class="[visible ? 'translate-y-0 opacity-100 scale-100' : 'translate-y-3 opacity-0 scale-[0.98]', 'transition-all motion-reduce:transition-none duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]']">
             <h1 class="text-3xl font-bold pr-5">😎 About Me</h1>
             <div class="flex-grow border-t border-black dark:border-white border-1"></div>
         </div>
-        <div :class="['flex flex-col gap-y-4 xl:grid xl:grid-cols-2 xl:gap-x-5 xl:gap-y-0 mb-36 text-slate-500 dark:text-slate-300 transition-all motion-reduce:transition-none duration-500 delay-300', visible ? 'translate-y-0 opacity-1 blur-0' : 'translate-y-4 opacity-0 blur-sm']">
+        <div :class="['flex flex-col gap-y-4 xl:grid xl:grid-cols-2 xl:gap-x-5 xl:gap-y-0 mb-36 text-slate-500 dark:text-slate-300 transition-all motion-reduce:transition-none duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] delay-300', visible ? 'translate-y-0 opacity-100 scale-100' : 'translate-y-3 opacity-0 scale-[0.98]']">
             <div class="order-2 xl:order-none">
                 <p v-for="paragraph in content.autobiography">{{ paragraph }}<br/><br/></p>
                 <div>
                     <p class="pb-3">Most Recent Tech Stack...</p>
-                    <!-- <ul class="flow flow-col list-['\2705'] pl-6 sm:grid sm:grid-rows-2 sm:grid-flow-col">
-                        <li v-for="tech in content.techStack" class="pl-2">{{ tech }}</li>
-                    </ul> -->
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 stagger-children">
                         <div
-                            v-for="tech in content.techStack"
+                            v-for="(tech, index) in content.techStack"
                             :key="tech"
-                            class="flex items-center gap-3 rounded-xl bg-blue-50 border border-blue-200 px-4 py-3 shadow-sm hover:bg-blue-100 transition"
+                            :style="{ '--i': index }"
+                            class="flex items-center gap-3 rounded-xl bg-slate-50 border border-slate-200 dark:bg-slate-800 dark:border-slate-700 px-4 py-3 shadow-sm hover:shadow-md hover:border-link-color hover:-translate-y-0.5 hover:scale-[1.02] transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]"
                         >
-                            <!-- <span
-                                class="flex h-8 w-8 items-center justify-center rounded-full bg-blue-500 text-white text-sm"
-                            >
-                                ✓
-                            </span> -->
                             <img
                                 :src="{
                                     'JavaScript': 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg',
@@ -40,7 +33,7 @@
                                 loading="lazy"
                             />
 
-                            <span class="font-medium text-gray-700">
+                            <span class="font-medium text-slate-700 dark:text-slate-200">
                                 {{ tech }}
                             </span>
                         </div>
